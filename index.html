@@ -45,6 +45,41 @@
 .planbar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 </style>
 </head><body>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ghisa">
+<meta name="theme-color" content="#0c0f13">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}.mmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 8px 8px}
+.mmap figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.mmap figure>div{width:100%;max-width:150px}.mmap svg{width:100%;height:auto;display:block}
+.mmap figcaption{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.mleg{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:13.5px}
+.mleg>div{display:grid;grid-template-columns:14px 92px 1fr;gap:8px;align-items:start}
+.mleg .sw{width:12px;height:12px;border-radius:3px;margin-top:3px}.mleg span:last-child{color:var(--muted)}
+.ob{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.obhero{display:flex;flex-direction:column;gap:10px;padding:18px 0 4px}.obhero p{font-size:16px;margin:0}
+.brand.big{font-size:32px}.brand.big .plate{width:30px;height:30px;border-width:6px}
+.obdots{display:flex;gap:6px}.obdots i{flex:1;height:4px;border-radius:2px;background:var(--line)}.obdots i.on{background:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.opt b{font-family:var(--f-display);font-size:20px;font-weight:600}.opt span{color:var(--muted);font-size:13.5px}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}.opt.on b{color:var(--accent)}
+.preset{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.idxb{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;flex:none}
+.pelist{display:flex;flex-direction:column}.peit{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.pegrid,.pehdr{display:grid;grid-template-columns:1fr repeat(4,46px);gap:6px;align-items:center}
+.pehdr{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;text-align:center}
+.pegrid .en{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld.sm{height:38px;font-size:17px;border-radius:9px}
+.planbar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+</style>
+</head><body>
 <title>Diario Ghisa</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +92,7 @@
   --cool:#6ec3ff; --cool-soft:rgba(110,195,255,.14);
   --good:#4fd18e; --warn:#f3c04b; --bad:#ff6161;
   --fig:#cfd8e3; --prop:#3a4654;
-  --skin:#8d9fb5; --skin2:#5b6a7e; --skinline:rgba(8,11,16,.32); --m1:#ff5d5d; --m2:#f3c04b; --mm-off:#4f6178;
+  --skin:#8d9fb5; --skin2:#5b6a7e; --skinline:rgba(8,11,16,.32); --skinedge:rgba(8,11,16,.55); --m1:#ff5d5d; --m2:#f3c04b; --mm-off:#5a6d86; --mm-off2:#465568; --mm-skin:#1d2530;
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:14px;
@@ -827,13 +862,12 @@ function smoothPath(pts){ const n=pts.length; let d="M"+fp(pts[0]);
   return d+"Z"; }
 function limb(p,q,w1,w2,b,fill,cb,line){
   const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l, wm=Math.max(w1,w2)/2;
-  const m=[p[0]+dx*.4,p[1]+dy*.4], b1=b+(cb>0?cb:0), b2=b+(cb<0?-cb:0);
-  let s=`<path d="M${fp([p[0]+nx*w1/2,p[1]+ny*w1/2])}Q${fp([m[0]+nx*(wm+b1),m[1]+ny*(wm+b1)])} ${fp([q[0]+nx*w2/2,q[1]+ny*w2/2])}L${fp([q[0]-nx*w2/2,q[1]-ny*w2/2])}Q${fp([m[0]-nx*(wm+b2),m[1]-ny*(wm+b2)])} ${fp([p[0]-nx*w1/2,p[1]-ny*w1/2])}Z" fill="${fill}"/>`;
-  s+=`<circle cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(w1/2)}" fill="${fill}"/><circle cx="${fx(q[0])}" cy="${fx(q[1])}" r="${fx(w2/2)}" fill="${fill}"/>`;
-  if(line) s+=`<path d="M${fp([p[0]+dx*.22,p[1]+dy*.22])}Q${fp([m[0]+nx*line,m[1]+ny*line])} ${fp([p[0]+dx*.78,p[1]+dy*.78])}" fill="none" stroke="var(--skinline)" stroke-width="1"/>`;
+  const m=[p[0]+dx*.38,p[1]+dy*.38], b1=b+(cb>0?cb:0), b2=b+(cb<0?-cb:0), r1=w1/2, r2=w2/2;
+  let s=`<path d="M${fp([p[0]+nx*r1,p[1]+ny*r1])}Q${fp([m[0]+nx*(wm+b1),m[1]+ny*(wm+b1)])} ${fp([q[0]+nx*r2,q[1]+ny*r2])}A${fx(r2)} ${fx(r2)} 0 0 0 ${fp([q[0]-nx*r2,q[1]-ny*r2])}Q${fp([m[0]-nx*(wm+b2),m[1]-ny*(wm+b2)])} ${fp([p[0]-nx*r1,p[1]-ny*r1])}A${fx(r1)} ${fx(r1)} 0 0 0 ${fp([p[0]+nx*r1,p[1]+ny*r1])}Z" fill="${fill}" stroke="var(--skinedge)" stroke-width=".9"/>`;
+  if(line) s+=`<path d="M${fp([p[0]+dx*.25,p[1]+dy*.25])}Q${fp([m[0]+nx*line,m[1]+ny*line])} ${fp([p[0]+dx*.75,p[1]+dy*.75])}" fill="none" stroke="var(--skinline)" stroke-width=".9"/>`;
   return s; }
 function offAt(prof,s){ if(s<=prof[0][0]) return prof[0][1]; for(let i=1;i<prof.length;i++){ if(s<=prof[i][0]){ const a=prof[i-1],b=prof[i],k=(s-a[0])/(b[0]-a[0]); return a[1]+(b[1]-a[1])*k; } } return prof[prof.length-1][1]; }
-const T_FRONT=[[-.06,8.5],[.15,9],[.4,8],[.62,10.5],[.8,12.2],[.95,10],[1.06,5]], T_BACK=[[-.16,-5],[-.06,-12.5],[.08,-12],[.3,-8.4],[.55,-9.2],[.8,-11.5],[1,-9],[1.06,-5]];
+const T_FRONT=[[-.06,7.5],[.15,8],[.4,7],[.62,9.5],[.8,11],[.95,9],[1.06,4.5]], T_BACK=[[-.16,-4.5],[-.06,-11],[.08,-10.5],[.3,-7.2],[.55,-8],[.8,-10],[1,-8],[1.06,-4.5]];
 function torsoSide(o,P,fill){
   const H=o.hip,S=o.sh, m=[(H[0]+S[0])/2,(H[1]+S[1])/2], cp=o.c? ad(m,dv(P.t-90,o.c)) : m;
   const B=s=>{ const a=1-s; return [a*a*H[0]+2*a*s*cp[0]+s*s*S[0], a*a*H[1]+2*a*s*cp[1]+s*s*S[1]]; };
@@ -842,7 +876,7 @@ function torsoSide(o,P,fill){
   const band=(s0,s1,prof,inner)=>{ const o1=[],o2=[]; for(let i=0;i<=6;i++){ const s=s0+(s1-s0)*i/6; o1.push(pt(s,offAt(prof,s))); o2.push(pt(s,inner)); } return o1.concat(o2.reverse()); };
   const out=[]; for(let i=0;i<=10;i++){ const s=-.06+1.12*i/10; out.push(pt(s,offAt(T_FRONT,s))); }
   for(let i=10;i>=0;i--){ const s=-.16+1.22*i/10; out.push(pt(s,offAt(T_BACK,s))); }
-  let g=`<path d="${smoothPath(out)}" fill="var(--skin)"/>`;
+  let g=`<path d="${smoothPath(out)}" fill="var(--skin)" stroke="var(--skinedge)" stroke-width=".9"/>`;
   const reg=[["chest",.56,1.02,T_FRONT,1.5],["abs",.02,.52,T_FRONT,1],["lat",.46,.95,T_BACK,-1.5],["low",.12,.45,T_BACK,-1],["glute",-.15,.1,T_BACK,-1]];
   reg.forEach(([k,s0,s1,pr,inn])=>{ const f=fill(k); const p=smoothPath(band(s0,s1,pr,inn)); g+= f!=="var(--skin)"? `<path d="${p}" fill="${f}"/>` : ""; });
   return g; }
@@ -850,13 +884,13 @@ function headSide(o,P){
   const dir=P.t+(P.hd||0), nb=ad(o.sh,dv(dir,4)), f=dv(dir+90,1), u=dv(dir,1);
   let s=limb(o.sh,nb,8.5,7.5,0,"var(--skin)");
   const h=o.head, nose=[h[0]+f[0]*10.5+u[0]*0.5,h[1]+f[1]*10.5+u[1]*0.5];
-  s+=`<circle cx="${fx(h[0])}" cy="${fx(h[1])}" r="9.6" fill="var(--skin)"/>`;
+  s+=`<circle cx="${fx(h[0])}" cy="${fx(h[1])}" r="8.6" fill="var(--skin)" stroke="var(--skinedge)" stroke-width=".9"/>`;
   s+=`<path d="M${fp([h[0]+f[0]*8.5+u[0]*2,h[1]+f[1]*8.5+u[1]*2])}L${fp(nose)}L${fp([h[0]+f[0]*8.8-u[0]*1.5,h[1]+f[1]*8.8-u[1]*1.5])}Z" fill="var(--skin)"/>`;
   s+=`<path d="M${fp([h[0]-f[0]*9.6,h[1]-f[1]*9.6])}A9.6 9.6 0 0 1 ${fp([h[0]+f[0]*4+u[0]*8.8,h[1]+f[1]*4+u[1]*8.8])}" fill="none" stroke="var(--skin2)" stroke-width="3.2" stroke-linecap="round"/>`;
   s+=`<circle cx="${fx(h[0]-f[0]*1.5)}" cy="${fx(h[1]-f[1]*1.5)}" r="2.4" fill="var(--skin2)"/>`;
   return s; }
 function calfSign(kn,an,toe){ const dx=an[0]-kn[0],dy=an[1]-kn[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l; return ((toe[0]-an[0])*nx+(toe[1]-an[1])*ny)>0? -3:3; }
-function legSide(hip,kn,an,toe,F){ return limb(hip,kn,17,11,2.2,F("th"),0,1.5)+limb(kn,an,11.5,7,1,F("sh"),calfSign(kn,an,toe))+limb(an,toe,7,4.5,0,"var(--skin)"); }
+function legSide(hip,kn,an,toe,F){ return limb(an,toe,6,4,0,"var(--skin)")+limb(kn,an,9.5,6,.6,F("sh"),calfSign(kn,an,toe)*.9)+limb(hip,kn,15,9.5,1.6,F("th"),0,1.2); }
 function holdAt(type,p){
   if(type==="db") return `<rect x="${fx(p[0]-9)}" y="${fx(p[1]-2.5)}" width="18" height="5" rx="2" fill="var(--cool)"/><rect x="${fx(p[0]-10)}" y="${fx(p[1]-6)}" width="5" height="12" rx="1.5" fill="var(--cool)"/><rect x="${fx(p[0]+5)}" y="${fx(p[1]-6)}" width="5" height="12" rx="1.5" fill="var(--cool)"/>`;
   if(type==="handle") return `<circle cx="${fx(p[0])}" cy="${fx(p[1])}" r="5" fill="none" stroke="var(--cool)" stroke-width="3"/>`;
@@ -876,22 +910,22 @@ function drawTop(arch,P,F){
   s+=`<circle cx="100" cy="${cy-1}" r="9.5" fill="var(--skin)" stroke="var(--bg)" stroke-width="1.5"/><path d="M100 ${cy-1} m-9.5 0 a9.5 9.5 0 0 1 19 0" fill="var(--skin2)" transform="rotate(180 100 ${cy-1})"/><path d="M96.5 ${cy-9.5} L100 ${cy-14} L103.5 ${cy-9.5}" fill="var(--skin)"/>`;
   return s; }
 function drawFront(arch,o,F){
-  let s=""; const lg=(h,k,a)=>limb(h,k,17,11,2.2,F("th"),0,1.5)+limb(k,a,11,7,1.5,F("sh"));
+  let s=""; const lg=(h,k,a)=>limb(k,a,8.5,5.5,1.2,F("sh"))+limb(h,k,13,8.5,1.4,F("th"),0,1.2);
   s+=lg(o.hL,o.kn2,o.an2)+lg(o.hR,o.kn,o.an);
   [o.an2,o.an].forEach(a=>s+=`<ellipse cx="${fx(a[0])}" cy="${fx(a[1]+2)}" rx="4.5" ry="3" fill="var(--skin)"/>`);
   if(arch.kpad){ s+=`<rect x="${fx(o.kn[0]-26)}" y="${fx(o.an[1]+3)}" width="36" height="6" rx="3" fill="var(--prop)"/>`; }
   const x=o.sh[0], y=o.sh[1], hy=o.hip[1];
-  const body=[[x+12,y+1],[x+17,y+7],[x+15,y+20],[x+11,hy-16],[x+11,hy-3],[x+12,hy+5],[x,hy+10],[x-12,hy+5],[x-11,hy-3],[x-11,hy-16],[x-15,y+20],[x-17,y+7],[x-12,y+1],[x,y-1]];
-  s+=`<path d="${smoothPath(body)}" fill="var(--skin)"/>`;
+  const body=[[x+12,y+1],[x+16,y+6],[x+14.5,y+19],[x+9.5,hy-16],[x+10,hy-4],[x+11,hy+4],[x,hy+9],[x-11,hy+4],[x-10,hy-4],[x-9.5,hy-16],[x-14.5,y+19],[x-16,y+6],[x-12,y+1],[x,y-1]];
+  s+=`<path d="${smoothPath(body)}" fill="var(--skin)" stroke="var(--skinedge)" stroke-width=".9"/>`;
   [1,-1].forEach(g=>{ s+=`<path d="${smoothPath([[x+g*14.5,y+10],[x+g*15,y+22],[x+g*11.5,hy-14],[x+g*9.5,y+25],[x+g*12,y+13]])}" fill="${F("lat")}"/>`;
     s+=`<path d="${smoothPath([[x+g*1.5,y+5],[x+g*13,y+5.5],[x+g*14,y+13],[x+g*8,y+18],[x+g*1.5,y+17]])}" fill="${F("chest")}" stroke="var(--skinline)" stroke-width=".8"/>`; });
   s+=`<path d="${smoothPath([[x-6,y+20],[x+6,y+20],[x+6.5,hy-2],[x,hy+3],[x-6.5,hy-2]])}" fill="${F("abs")}" stroke="var(--skinline)" stroke-width=".8"/>`;
   for(let i=1;i<4;i++){ const yy=y+20+(hy-y-20)*i/4.3; s+=`<line x1="${x-6}" y1="${fx(yy)}" x2="${x+6}" y2="${fx(yy)}" stroke="var(--skinline)" stroke-width=".8"/>`; }
   s+=`<line x1="${x}" y1="${y+20}" x2="${x}" y2="${hy+2}" stroke="var(--skinline)" stroke-width=".8"/>`;
-  s+=limb(o.shL,o.el2,11,8,1.8,F("ua"),0,1)+limb(o.el2,o.wr2,8.5,5.5,1.2,F("fa"))+limb(o.shR,o.el,11,8,1.8,F("ua"),0,-1)+limb(o.el,o.wr,8.5,5.5,1.2,F("fa"));
-  [o.wr,o.wr2].forEach(w=>s+=`<circle cx="${fx(w[0])}" cy="${fx(w[1])}" r="3.8" fill="var(--skin)"/>`);
-  s+=`<circle cx="${fx(o.shR[0]+1)}" cy="${fx(o.shR[1]-1)}" r="6.8" fill="${F("delt")}"/><circle cx="${fx(o.shL[0]-1)}" cy="${fx(o.shL[1]-1)}" r="6.8" fill="${F("delt")}"/>`;
-  s+=limb([x,y],[x,y-6],8.5,8,0,"var(--skin)")+`<ellipse cx="${fx(o.head[0])}" cy="${fx(o.head[1])}" rx="9" ry="10.2" fill="var(--skin)"/><path d="M${fx(o.head[0]-9)} ${fx(o.head[1]-1)} Q${fx(o.head[0])} ${fx(o.head[1]-15)} ${fx(o.head[0]+9)} ${fx(o.head[1]-1)} Q${fx(o.head[0])} ${fx(o.head[1]-8)} ${fx(o.head[0]-9)} ${fx(o.head[1]-1)}Z" fill="var(--skin2)"/>`;
+  s+=limb(o.shL,o.el2,9,7,1.3,F("ua"),0,.8)+limb(o.el2,o.wr2,7.5,4.8,1,F("fa"))+limb(o.shR,o.el,9,7,1.3,F("ua"),0,-.8)+limb(o.el,o.wr,7.5,4.8,1,F("fa"));
+  [o.wr,o.wr2].forEach(w=>s+=`<circle cx="${fx(w[0])}" cy="${fx(w[1])}" r="3.3" fill="var(--skin)" stroke="var(--skinedge)" stroke-width=".9"/>`);
+  [[o.shR,o.el],[o.shL,o.el2]].forEach(([a,e])=>{ const du=[e[0]-a[0],e[1]-a[1]], l=Math.hypot(du[0],du[1])||1; s+=limb([a[0]-du[0]/l*1,a[1]-du[1]/l*1],[a[0]+du[0]/l*8,a[1]+du[1]/l*8],8.6,6.2,.8,F("delt")); });
+  s+=limb([x,y],[x,y-6],8.5,8,0,"var(--skin)")+`<ellipse cx="${fx(o.head[0])}" cy="${fx(o.head[1]+1)}" rx="7.6" ry="9.4" fill="var(--skin)" stroke="var(--skinedge)" stroke-width=".9"/><path d="M${fx(o.head[0]-7.6)} ${fx(o.head[1]-1)} Q${fx(o.head[0])} ${fx(o.head[1]-13)} ${fx(o.head[0]+7.6)} ${fx(o.head[1]-1)} Q${fx(o.head[0])} ${fx(o.head[1]-7)} ${fx(o.head[0]-7.6)} ${fx(o.head[1]-1)}Z" fill="var(--skin2)"/>`;
   if(arch.hold==="bar"){ s+=`<line x1="${fx(o.wr2[0]-12)}" y1="${fx(o.wr2[1])}" x2="${fx(o.wr[0]+12)}" y2="${fx(o.wr[1])}" stroke="var(--cool)" stroke-width="4" stroke-linecap="round"/>`; }
   else if(arch.hold){ s+=holdAt(arch.hold,o.wr2)+holdAt(arch.hold,o.wr); }
   return s; }
@@ -914,8 +948,8 @@ function drawFig(arch0,t,exId){
   s+=torsoSide(o,P,F);
   if(arch.hippad){ const hp=ad(o.hip,dv(P.t+90,11)); s+=`<circle cx="${fx(hp[0])}" cy="${fx(hp[1])}" r="7" fill="var(--cool)"/>`; }
   s+=headSide(o,P);
-  s+=limb(o.sh,o.el,11,8,2,F("ua"),0,1)+limb(o.el,o.wr,8.5,5.5,1.3,F("fa"))+`<circle cx="${fx(o.wr[0])}" cy="${fx(o.wr[1])}" r="3.8" fill="var(--skin)"/>`;
-  s+=`<circle cx="${fx(o.sh[0])}" cy="${fx(o.sh[1])}" r="7" fill="${F("delt")}"/>`;
+  s+=limb(o.sh,o.el,9,7,1.4,F("ua"),0,.8)+limb(o.el,o.wr,7.5,4.8,1,F("fa"))+`<ellipse cx="${fx(o.wr[0])}" cy="${fx(o.wr[1])}" rx="3.4" ry="3.4" fill="var(--skin)" stroke="var(--skinedge)" stroke-width=".9"/>`;
+  { const du=[o.el[0]-o.sh[0],o.el[1]-o.sh[1]], l=Math.hypot(du[0],du[1])||1; s+=limb([o.sh[0]-du[0]/l*1,o.sh[1]-du[1]/l*1],[o.sh[0]+du[0]/l*8.5,o.sh[1]+du[1]/l*8.5],9,6.4,1,F("delt")); }
   if(arch.hold && arch.hold!=="tbar") s+=holdAt(arch.hold,o.wr);
   return s;
 }
@@ -925,37 +959,50 @@ const MNAME={pecs:"Pettorali",delt_front:"Deltoide anteriore",delt_side:"Deltoid
 const MPAT={hpush:[["pecs"],["delt_front","triceps"]],ipush:[["pecs","delt_front"],["triceps"]],fly:[["pecs"],["delt_front"]],vpull:[["lats"],["biceps","midback","delt_rear","forearms"]],row:[["lats","midback","traps"],["biceps","delt_rear","forearms"]],vpush:[["delt_front","delt_side"],["triceps","traps"]],latraise:[["delt_side"],["traps","delt_front"]],reardelt:[["delt_rear"],["midback","traps"]],curl:[["biceps"],["forearms"]],triext:[["triceps"],[]],squat:[["quads","glutes"],["adductors","lowerback"]],kneeext:[["quads"],[]],kneeflex:[["hamstrings"],["calves"]],hinge:[["hamstrings","glutes"],["lowerback","forearms","traps"]],lunge:[["quads","glutes"],["adductors","hamstrings"]],hipext:[["glutes"],["hamstrings"]],calf:[["calves"],[]],absflex:[["abs"],["obliques"]],abduct:[["abductors","glutes"],[]]};
 const MEX={dip_assist:[["pecs","triceps"],["delt_front"]],dip_machine:[["triceps"],["pecs","delt_front"]],pullover:[["lats"],["pecs","triceps"]],face_pull:[["delt_rear","midback"],["traps"]],hammer_curl:[["biceps","forearms"],[]],back_ext:[["lowerback","glutes"],["hamstrings"]],cable_pullthrough:[["glutes","hamstrings"],["lowerback"]],hack_squat:[["quads"],["glutes","adductors"]],leg_press:[["quads","glutes"],["adductors","hamstrings"]],horiz_leg_press:[["quads"],["glutes","adductors"]],pendulum:[["quads"],["glutes"]],belt_squat:[["quads","glutes"],["adductors"]],goblet_squat:[["quads","glutes"],["adductors","abs"]],leg_raise:[["abs"],["obliques"]],hanging_knee:[["abs"],["obliques"]],glute_kickback:[["glutes"],["hamstrings"]],bulgarian:[["quads","glutes"],["adductors"]],seated_calf:[["calves"],[]]};
 function musclesOf(id){ return MEX[id]||MPAT[EX[id].p]||[[],[]]; }
-const MAP_F={pecs:"M101 82 C112 76 130 76 139 84 C142 94 137 106 128 111 C118 114 107 112 101 107 Z",
- delt_front:"M138 81 C143 78 147 84 147 96 L145 118 C141 108 139 96 135 87 Z",
- delt_side:"M144 74 C154 78 159 90 158 104 C157 112 152 117 148 119 L148 96 C148 86 147 79 144 74 Z",
- biceps:"M143 123 C150 121 154 128 154 140 C154 155 151 165 147 171 C143 164 141 151 141 139 C141 131 141 125 143 123 Z",
- forearms:"M148 179 C156 177 162 190 164 207 C166 221 166 234 168 243 L159 245 C155 230 151 214 148 200 Z",
- abs:"M101 115 L117 115 C120 140 121 182 117 226 C112 233 106 237 101 238 Z",
- obliques:"M120 117 C128 120 133 131 133 150 C133 175 131 200 129 217 L120 225 C123 190 123 150 120 117 Z",
- quads:"M110 253 C116 245 128 241 134 249 C138 271 136 300 130 323 C124 330 116 330 112 324 C108 300 106 272 110 253 Z",
- adductors:"M102 255 L109 252 C107 272 107 292 111 313 C105 300 102 276 102 255 Z",
- calves:"M110 342 C116 338 124 338 128 346 C130 366 126 389 122 403 L115 403 C111 384 108 360 110 342 Z",
- traps:"M106 61 C113 65 124 68 135 71 L107 71 Z",
- abductors:"M131 238 C135 240 137 246 136 252 L132 250 Z"};
-const MAP_B={traps:"M101 57 L108 59 C116 66 129 70 139 76 C127 84 115 99 106 119 L101 127 Z",
- delt_rear:"M140 77 C150 79 158 90 158 104 C156 114 150 119 146 121 C144 107 142 92 136 84 Z",
- midback:"M110 89 C119 83 131 83 137 90 C137 103 132 112 123 116 C117 111 112 103 110 96 Z",
- lats:"M110 121 C120 117 133 113 139 107 C141 131 138 160 130 185 C122 195 112 199 104 203 C106 180 108 150 110 121 Z",
- lowerback:"M102 202 C110 198 121 196 127 194 C129 207 127 220 124 228 L102 232 Z",
- triceps:"M143 123 C150 121 156 128 156 140 C156 155 154 165 150 173 C146 165 142 152 142 140 Z",
- forearms:"M148 179 C156 177 162 190 164 207 C166 221 166 234 168 243 L159 245 C155 230 151 214 148 200 Z",
- glutes:"M102 237 C112 231 128 231 136 241 C140 256 138 271 128 279 C118 283 108 281 102 277 Z",
- abductors:"M130 234 C135 236 138 241 137 247 C134 243 131 240 128 238 Z",
- hamstrings:"M106 286 C114 282 128 282 134 290 C136 306 132 322 126 331 L114 331 C108 320 104 302 106 286 Z",
- calves:"M108 338 C116 332 128 334 130 348 C132 364 128 380 122 392 L114 392 C108 380 106 360 108 338 Z"};
-const SIL="M100 9 C112 9 119 19 119 32 C119 44 113 52 109 55 L109 62 C119 66 134 66 144 71 C155 77 160 88 160 101 L161 139 C162 155 165 167 167 179 L171 236 C173 248 175 256 173 268 C171 284 163 292 159 288 C155 284 158 271 156 262 L152 245 L146 191 C142 177 140 160 140 141 L138 120 L136 170 C134 190 132 205 134 226 C138 244 139 260 137 290 L133 330 C135 350 135 372 129 400 L127 418 C133 426 133 432 125 432 L110 432 C105 432 105 424 108 418 L108 400 C104 372 104 352 106 330 L104 290 L100 262 Z";
+const MAP_F={
+ traps:"M108 63 C113 71 124 76 140 79 L121 82 C114 78 110 72 108 63 Z",
+ delt_front:"M121 85 C131 79 142 79 149 83 C141 90 136 100 135 112 C134 120 134 126 135 131 C129 122 124 110 122 98 Z",
+ delt_side:"M151 83 C158 88 161 99 160 111 C159 121 155 130 149 136 L138 133 C137 120 138 104 143 93 C145 89 148 85 151 83 Z",
+ pecs:"M102 87 L119 85 C128 87 134 95 136 106 C135 117 128 126 117 129 C110 130 105 128 102 126 Z",
+ biceps:"M139 136 C146 133 151 140 152 152 C153 164 150 174 145 180 C141 174 138 162 137 151 C137 144 137 139 139 136 Z",
+ triceps:"M150 134 L157 138 C160 152 159 168 155 178 L151 181 C154 166 155 150 150 134 Z",
+ forearms:"M147 186 C155 181 162 187 166 200 C170 213 172 226 172 236 L163 238 C159 226 153 212 149 199 Z M143 189 C147 203 153 220 159 239 L154 241 C148 226 144 209 141 194 Z",
+ serratus:"M129 128 L138 124 L139 133 L130 136 Z M130 139 L139 136 L139 145 L131 147 Z",
+ abs:"M103 131 L115 130 C117 136 117 142 116 147 L103 148 Z M103 151 L116 150 C118 156 118 161 117 166 L103 167 Z M103 170 L117 169 C118 175 118 180 117 185 L103 186 Z M103 189 L117 188 C117 204 114 220 106 236 L103 237 Z",
+ obliques:"M119 131 C126 134 131 146 131 160 C132 178 130 196 127 210 C126 218 122 225 117 230 C120 212 121 190 120 170 C120 156 120 142 119 131 Z",
+ tfl:"M127 220 C133 224 136 232 136 244 L131 248 C129 238 128 228 127 220 Z",
+ quads:"M130 241 C138 250 141 268 140 290 C139 306 136 318 131 326 C127 312 125 292 125 272 C125 260 127 249 130 241 Z M113 243 C120 240 126 252 126 272 C126 292 123 308 119 319 C115 306 111 288 111 268 C111 256 111 248 113 243 Z M108 289 C114 295 118 306 118 320 C112 323 107 318 105 308 C104 299 105 292 108 289 Z",
+ adductors:"M102 240 L109 242 C109 260 107 276 105 292 C103 274 101 256 102 240 Z",
+ tibialis:"M116 338 C122 334 126 344 126 360 C126 378 122 394 119 405 L115 405 C114 386 114 360 116 338 Z",
+ calves:"M128 336 C134 343 135 358 133 372 C131 381 129 386 127 388 C128 370 129 352 128 336 Z M110 338 C107 352 107 370 111 386 C113 370 113 352 110 338 Z"};
+const MAP_B={
+ traps:"M100 62 L107 64 C112 72 124 78 141 82 C131 89 121 99 113 112 C108 121 104 133 100 147 Z",
+ delt_rear:"M141 85 C151 83 159 93 159 107 C158 119 153 129 147 133 C145 119 141 102 135 92 Z",
+ delt_side:"M152 84 C158 89 161 99 160 111 L157 104 C156 96 154 89 152 84 Z",
+ midback:"M113 106 C121 96 133 92 140 96 C142 106 138 116 130 121 C122 123 116 119 113 113 Z M129 124 C135 120 140 122 140 130 C136 134 130 136 126 134 Z",
+ lats:"M104 146 C112 134 124 130 138 134 C140 150 138 167 134 183 C126 197 114 206 104 212 Z",
+ lowerback:"M101 166 L109 162 C111 182 111 202 109 222 L101 227 Z",
+ obliques:"M131 188 C135 198 137 210 137 222 L127 222 C129 210 131 198 131 188 Z",
+ abductors:"M112 216 C124 210 136 214 140 224 C135 230 125 232 115 230 Z",
+ glutes:"M102 229 C114 225 132 229 140 239 C144 253 142 268 132 276 C120 280 108 278 102 274 Z",
+ hamstrings:"M123 282 C133 280 139 292 137 312 C135 324 131 332 127 336 C125 322 123 302 123 282 Z M106 282 C114 278 121 284 120 302 C120 318 118 330 114 336 C108 324 104 302 106 282 Z",
+ adductors:"M102 278 L105 282 C103 298 103 312 105 324 C101 310 100 294 102 278 Z",
+ triceps:"M140 137 C148 131 156 137 158 151 C159 165 156 175 150 181 C146 171 142 157 140 147 Z M138 142 C140 158 144 171 148 181 L144 183 C140 169 138 155 138 142 Z",
+ forearms:"M147 186 C155 181 162 187 166 200 C170 213 172 226 172 236 L163 238 C159 226 153 212 149 199 Z M143 189 C147 203 153 220 159 239 L154 241 C148 226 144 209 141 194 Z",
+ calves:"M121 338 C131 334 135 346 135 360 C135 373 131 382 125 386 C123 372 121 354 121 338 Z M109 340 C115 334 120 340 119 356 C118 369 116 380 112 386 C107 374 105 356 109 340 Z",
+ soleus:"M114 389 L125 389 L122 406 L116 406 Z"};
+const SIL="M100 14 C111 14 116 23 116 36 C116 47 111 55 105 59 L106 66 C110 72 120 76 132 78 C147 80 157 85 159 97 C161 109 160 122 158 134 C152 138 142 136 138 141 C136 152 133 170 129 184 C127 198 134 210 139 222 C143 236 142 252 141 266 C140 290 137 310 135 327 C137 347 135 369 129 392 L127 406 C131 413 135 422 133 429 C131 432 124 432 111 431 C108 425 110 414 113 406 L111 391 C107 369 107 349 109 331 C110 311 106 282 104 258 L100 246 Z";
+const ARM="M150 120 C155 124 158 128 158 134 L159 152 C161 166 163 176 165 186 L170 203 C174 216 176 228 176 238 C182 244 186 254 185 266 C184 274 180 274 178 268 L177 258 L176 270 C175 276 171 276 170 270 L170 256 C168 262 166 268 164 266 C162 262 163 252 162 240 C158 227 152 212 148 197 L144 181 C140 168 138 154 138 141 C140 132 144 124 150 120 Z";
+const ARMK=["biceps","triceps","forearms"];
+
 function bodyMap(id,back){
   const [p1,p2]=musclesOf(id), M=back?MAP_B:MAP_F;
-  const col=k=>p1.includes(k)?"var(--m1)":p2.includes(k)?"var(--m2)":"var(--mm-off)";
-  let half=`<path d="${SIL}" fill="var(--surface2)" stroke="var(--muted)" stroke-width="1.2"/>`;
-  for(const k in M) half+=`<path d="${M[k]}" fill="${col(k)}" stroke="var(--surface2)" stroke-width="1.4" stroke-linejoin="round"/>`;
-  if(!back) half+=`<path d="M103 140 L116 140 M103 165 L117 165 M103 190 L117 190" stroke="var(--surface2)" stroke-width="1.4"/>`;
-  return `<svg viewBox="0 0 200 440" role="img" aria-label="Muscoli ${back?"posteriori":"anteriori"}"><g>${half}</g><g transform="translate(200 0) scale(-1 1)">${half}</g></svg>`; }
+  const col=k=>p1.includes(k)?"var(--m1)":p2.includes(k)?"var(--m2)":(MNAME[k]?"var(--mm-off)":"var(--mm-off2)");
+  const mp=k=>`<path d="${M[k]}" fill="${col(k)}" stroke="var(--mm-skin)" stroke-width="1.3" stroke-linejoin="round"/>`;
+  let half=`<path d="${SIL}" fill="var(--mm-skin)" stroke="var(--muted)" stroke-width="1.1" stroke-linejoin="round"/>`;
+  half+=`<g transform="rotate(-9 148 100)"><path d="${ARM}" fill="var(--mm-skin)" stroke="var(--muted)" stroke-width="1.1" stroke-linejoin="round"/>${Object.keys(M).filter(k=>ARMK.includes(k)).map(mp).join("")}</g>`;
+  half+=Object.keys(M).filter(k=>!ARMK.includes(k)).map(mp).join("");
+  return `<svg viewBox="18 8 164 428" role="img" aria-label="Muscoli ${back?"posteriori":"anteriori"}"><g>${half}</g><g transform="translate(200 0) scale(-1 1)">${half}</g></svg>`; }
 function muscleBlock(id){
   const [p1,p2]=musclesOf(id);
   return `<div><h3>Muscoli coinvolti</h3>
@@ -1488,9 +1535,12 @@ setInterval(()=>{ const c=$("#clock"); if(c&&S.active) c.textContent=mmss((Date.
 
 if(!S.onboarded) obStart(false); else render();
 if(S.active) keepAwake(true);
-window.__ghisa={ARCH,EX,drawFig,ARCHV};
+window.__ghisa={ARCH,EX,drawFig,ARCHV,bodyMap};
 })();
 </script>
+
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body></html>
 
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body></html>
